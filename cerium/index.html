@@ -78,6 +78,13 @@ textarea::placeholder{color:var(--mut)}
 .modes button{background:none;border:0;color:var(--mut);font-size:13px;padding:5px 12px;border-radius:8px}
 .modes button:hover{color:var(--fg)}
 .modes button[aria-pressed="true"]{background:var(--tint);color:#b9bdf8}
+#force{display:flex;align-items:center;gap:6px;background:none;border:0;padding:5px 0;color:var(--mut);font-size:13px;white-space:nowrap}
+#force[hidden]{display:none}
+#force i{width:26px;height:15px;border-radius:9px;background:var(--bg);position:relative}
+#force i::after{content:'';position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--mut);transition:left .15s}
+#force[aria-checked="true"]{color:#b9bdf8}
+#force[aria-checked="true"] i{background:var(--tint)}
+#force[aria-checked="true"] i::after{left:13px;background:#b9bdf8}
 #mst{flex:1;min-width:0;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #send{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;border:0;background:var(--acc);color:var(--ink);font-size:18px;line-height:1;transition:background .15s}
 #send:hover{background:var(--acc2)}#send:disabled{background:#3a3a40;color:#85858e;cursor:default}
@@ -196,7 +203,7 @@ textarea::placeholder{color:var(--mut)}
 
 <form id="f">
   <div class="box"><textarea id="in" rows="1" placeholder="Message Cerium 2" aria-label="Message Cerium 2" autofocus></textarea>
-    <div class="row"><div class="modes" role="group" aria-label="Mode"><button type="button" id="mQ" aria-pressed="true">Quick</button><button type="button" id="mT" aria-pressed="false">Thinking</button></div><span id="mst" aria-live="polite"></span><button id="send" type="submit" aria-label="Send">↑</button></div></div>
+    <div class="row"><div class="modes" role="group" aria-label="Mode"><button type="button" id="mQ" aria-pressed="true">Quick</button><button type="button" id="mT" aria-pressed="false">Thinking</button></div><button type="button" id="force" role="switch" aria-checked="false" title="Use the Thinking model for every message. Slower." hidden><i></i>Force Thinking</button><span id="mst" aria-live="polite"></span><button id="send" type="submit" aria-label="Send">↑</button></div></div>
   <div class="foot">Cerium 2 is an early model and can make mistakes. © Argon Labs</div>
 </form>
 <div id="starts">
@@ -5646,7 +5653,7 @@ async function lookup(raw, opts) {
 }
 
 function reply(raw) {
-  const rawIn = raw;
+  const rawIn = raw, wasGame = !!ctx.game;
   const itLook = ITLOOK.test(String(raw).trim().replace(/[?!.]+$/, '')) && !!ctx.subject;
   noteTone(raw);
   let r = think(itLook ? rewriteLookup(raw) : raw);
@@ -5675,7 +5682,7 @@ function reply(raw) {
   const exact = !!(r.safe || r.run || ctx.game || (!r.unk && (r.st === 4 || r.st === 5 || r.st === 2 || r.solid)));
   const wc = raw.trim().split(/\s+/).length;
   const sure = !!(r.safe || (r.run && !r.think) || r.sure || r.solid || ctx.game || (r.entry && r.st === 2) || /^(?:joke|fact|capital|planet|element)$/.test(r.kind || '') || r.st === 5 || (r.st === 4 && !r.think && wc <= 10) || (r.st === 2 && !r.think && wc <= 4));
-  return { text, stage: r.st, unk: !!r.unk, look: r.look || null, lookOnly: !!r.lookOnly, link: !!r.link, tr: !!r.tr, chips, exact, sure: !!(sure && !r.unk), safe: !!r.safe, run: r.run || null, needThink: !!r.think, versus: r.versus || null, tone: tone(), tryOnline: !r.unk && !r.safe && !r.run && !r.solid && !ctx.game && preSpecialist(raw) };
+  return { game: wasGame || !!ctx.game, command: !!r.keep,  text, stage: r.st, unk: !!r.unk, look: r.look || null, lookOnly: !!r.lookOnly, link: !!r.link, tr: !!r.tr, chips, exact, sure: !!(sure && !r.unk), safe: !!r.safe, run: r.run || null, needThink: !!r.think, versus: r.versus || null, tone: tone(), tryOnline: !r.unk && !r.safe && !r.run && !r.solid && !ctx.game && preSpecialist(raw) };
 }
 function newChat() { Object.assign(ctx, { game: null, replay: null, last: null, topic: null, kind: null, kindQ: null, why: null, reply: '', user: '', riddle: null, suggest: null, turns: 0, subject: null, log: [], toneN: 0, solid: null, ask: null, noSum: false }); pickTurn.clear(); }
 /* reopening a saved chat: NOVA gets the whole conversation back */
@@ -6257,6 +6264,8 @@ async function ask(text,keepMode){
   const wait=t=>{b.innerHTML=dots+(t?' <span class="wait">'+esc(t)+'</span>':'')};
   const b=add('a',dots);
   const res=NOVA.reply(text);
+  // Force thinking: the model answers even when Quick is sure. Games, safety replies and commands stay with Quick.
+  const forced=mode==='t'&&force&&!res.safe&&!res.game&&!res.command;
   setBusy(true);
   try{
     // things only the web can answer (a city's weather, who holds an office, a search) go straight there in both modes
@@ -6268,7 +6277,7 @@ async function ask(text,keepMode){
     }
     if(res.tr&&!(w0&&w0.text)&&mode==='t')direct=null;
     if(direct){NOVA.setAnswer(direct);finish(b,direct,{mode:'q',chips:res.link||(res.tr&&!(w0&&w0.text))?[ASKT]:[]})}
-    else if(mode==='t'&&!res.sure){await askThinking(text,res,b,wait)}
+    else if(mode==='t'&&(!res.sure||forced)){await askThinking(text,res,b,wait)}
     else{
       let out=res.text;
       if((res.unk||res.tryOnline)&&NOVA.wiki&&!res.needThink){
@@ -6358,7 +6367,9 @@ const ASKT='Ask in Thinking mode';
 let mode='q',thinking=false,lastQ='';
 const mst=t=>{$('mst').textContent=t||''};
 function setBusy(v){busy=v;const st=v&&thinking;send.disabled=v&&!st;send.textContent=st?'■':'↑';send.classList.toggle('stop',st);send.setAttribute('aria-label',st?'Stop':'Send')}
-function setMode(m){mode=m;$('mQ').setAttribute('aria-pressed',m==='q');$('mT').setAttribute('aria-pressed',m==='t');try{localStorage.setItem('nova.mode',m)}catch(e){}}
+let force=false;try{force=localStorage.getItem('nova.force')==='1'}catch(e){}
+function showForce(){$('force').hidden=mode!=='t';$('force').setAttribute('aria-checked',force)}
+function setMode(m){mode=m;showForce();$('mQ').setAttribute('aria-pressed',m==='q');$('mT').setAttribute('aria-pressed',m==='t');try{localStorage.setItem('nova.mode',m)}catch(e){}}
 async function wantThinking(){
   if(THINK.state==='ready'){setMode('t');return true}
   if(THINK.state==='loading'){setMode('t');return true}
@@ -6375,6 +6386,7 @@ async function openDl(err){
 $('dly').addEventListener('click',()=>{$('dl').close('y')});
 $('dln').addEventListener('click',()=>{$('dl').close('n')});
 $('dl').addEventListener('close',()=>{const y=$('dl').returnValue==='y';$('dl').returnValue='';if(y){setMode('t');THINK.load(t=>mst(t==='Ready'?'':t)).catch(e=>{mst('');setMode('q');openDl(e.message)})}if(dlDone){dlDone(y);dlDone=null}});
+$('force').addEventListener('click',()=>{force=!force;try{localStorage.setItem('nova.force',force?'1':'0')}catch(e){}showForce()});
 $('mQ').addEventListener('click',()=>{setMode('q')});
 $('mT').addEventListener('click',()=>{if(mode!=='t')wantThinking()});
 $('f').addEventListener('submit',e=>{e.preventDefault();if(busy&&thinking){THINK.stop();return}ask(inp.value)});
