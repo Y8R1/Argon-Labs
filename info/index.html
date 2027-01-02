@@ -43,7 +43,7 @@ h1,h2,h3{font-family:var(--name);font-weight:500;letter-spacing:-.025em;text-wra
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 section{border-top:1px solid var(--line);padding:64px 0}
 h2{font-size:30px;line-height:1.2;margin:0 0 28px}
-.cards{display:grid;grid-template-columns:3fr 2fr;gap:16px}
+.cards{display:grid;gap:16px;max-width:720px}
 .card{background:var(--panel);border-radius:18px;padding:28px;display:flex;flex-direction:column;align-items:flex-start}
 .card h3{margin:0;font-size:26px;line-height:1.2}
 .state{color:var(--mut);font-size:15px;margin:4px 0 16px}
@@ -100,7 +100,7 @@ footer a{color:var(--soft)}
     <div class="tw"><table><thead><tr><th scope="col"><span class="vh">What</span></th><th scope="col">NOVA 1.2</th><th scope="col">Cerium 2, Quick</th><th scope="col">Cerium 2, Thinking</th></tr></thead><tbody>
 <tr><th scope="row">Smarts on harder questions</th><td>1x</td><td class="hi">2.1x</td><td class="hi">5.3x</td></tr>
 <tr><th scope="row">Smarts on everyday questions</th><td>1x</td><td class="hi">1.1x</td><td class="hi">1.1x</td></tr>
-<tr><th scope="row">Speed</th><td>1x</td><td class="hi">5.7x</td><td>Slower, about 1 to 21 seconds</td></tr>
+<tr><th scope="row">Speed</th><td>1x</td><td class="hi">5.7x</td><td>Slower, from a few seconds to a minute or two</td></tr>
 <tr><th scope="row">Online sources it can check</th><td>27</td><td>30</td><td>30</td></tr>
 <tr><th scope="row">Reads links you paste</th><td>No</td><td class="hi">Yes</td><td class="hi">Yes</td></tr>
 <tr><th scope="row">Translates sentences</th><td>No</td><td class="hi">Yes, common ones</td><td class="hi">Yes</td></tr>
@@ -111,10 +111,21 @@ footer a{color:var(--soft)}
   </section>
 
   <section>
-    <h2>Quick mode or Thinking mode?</h2>
+    <h2>What each mode is for</h2>
     <div class="faq">
     <div><h3>Quick mode</h3><p>Answers instantly. Best for facts, everyday math, games, translations and lookups. It works on any device.</p></div>
-    <div><h3>Thinking mode</h3><p>Slower and smarter. It works through a question before answering, so it is better at word problems, explaining, writing and code. An answer usually takes 1 to 21 seconds. It needs a recent Chrome or Edge, a graphics chip and a one-time 1 GB download.</p></div>
+    <div><h3>Thinking mode</h3><p>Slower and smarter. It works through a question before answering, so it is better at word problems, explaining, writing and code. Easy questions take a few seconds. Hard ones can take a minute or two, because it checks its own work first. It needs a recent Chrome or Edge, a graphics chip and a one-time 1 GB download.</p></div>
+    <div><h3>Vision mode</h3><p>Makes simple drawings out of shapes, such as a red house next to a tree. It works on any device. It doesn't make photos.</p></div>
+    </div>
+  </section>
+
+  <section id="new">
+    <h2>New in the January 2027 update</h2>
+    <div class="faq">
+    <div><h3>It spends time where it's needed</h3><p>Thinking mode sorts each message as simple, standard or complex. Simple ones get a fast answer, and complex ones get more work.</p></div>
+    <div><h3>It checks hard answers</h3><p>On complex questions it reviews its own draft before you see it. Open "Show self-check" under the answer to read what it found.</p></div>
+    <div><h3>It tests its code</h3><p>It runs the Python and JavaScript it writes, fixes errors, and tells you when it couldn't confirm the result.</p></div>
+    <div><h3>You can flag a mistake</h3><p>Tap "Flag mistake" under an answer and say what was wrong. Thinking mode uses that note next time. Notes stay on your device, and you can delete them in Settings.</p></div>
     </div>
   </section>
 
