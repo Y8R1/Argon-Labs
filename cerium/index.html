@@ -89,6 +89,8 @@ textarea::placeholder{color:var(--mut)}
 #send{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;border:0;background:var(--acc);color:var(--ink);font-size:18px;line-height:1;transition:background .15s}
 #send:hover{background:var(--acc2)}#send:disabled{background:#3a3a40;color:#85858e;cursor:default}
 #send.stop{font-size:12px}
+#vnote{max-width:740px;box-sizing:border-box;margin:0 auto 10px;background:var(--tint);color:var(--fg);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}#vnote[hidden]{display:none}#vnote b{color:#b9bdf8;font-weight:600}
+.beta{margin-left:5px;padding:1px 5px;border-radius:5px;background:var(--tint);color:#b9bdf8;font-size:10.5px;font-weight:600}
 .foot{text-align:center;color:var(--mut);font-size:12px;margin-top:10px}
 
 /* ---- start screen ---- */
@@ -207,8 +209,9 @@ textarea::placeholder{color:var(--mut)}
 <main id="log"><div class="wrap" id="wrap"></div></main>
 
 <form id="f">
+  <div id="vnote" role="note" hidden><b>Vision is in beta.</b> It will make many mistakes and won't understand many things.</div>
   <div class="box"><textarea id="in" rows="1" placeholder="Message Cerium 2" aria-label="Message Cerium 2" autofocus></textarea>
-    <div class="row"><div class="modes" role="group" aria-label="Mode"><button type="button" id="mQ" aria-pressed="true">Quick</button><button type="button" id="mT" aria-pressed="false">Thinking</button><button type="button" id="mV" aria-pressed="false" title="Make a simple drawing">Vision</button></div><button type="button" id="force" role="switch" aria-checked="false" title="Use the Thinking model for every message. Slower." hidden><i></i>Force Thinking</button><span id="mst" aria-live="polite"></span><button id="send" type="submit" aria-label="Send">↑</button></div></div>
+    <div class="row"><div class="modes" role="group" aria-label="Mode"><button type="button" id="mQ" aria-pressed="true">Quick</button><button type="button" id="mT" aria-pressed="false">Thinking</button><button type="button" id="mV" aria-pressed="false" title="Make a simple drawing. In beta.">Vision<span class="beta">Beta</span></button></div><button type="button" id="force" role="switch" aria-checked="false" title="Use the Thinking model for every message. Slower." hidden><i></i>Force Thinking</button><span id="mst" aria-live="polite"></span><button id="send" type="submit" aria-label="Send">↑</button></div></div>
   <div class="foot">Cerium 2 is an early model and can make mistakes. © Argon Labs</div>
 </form>
 <div id="starts">
@@ -455,7 +458,7 @@ K(2,'nova 1',"what is nova 1|what is nova 1 2|who is nova 1 2|are you nova 1 2|w
   ["I'm **Cerium 2**, Argon Labs' chatbot. I used to be called NOVA 1.2."]);
 /* ---- v1.1 additions ---- */
 K(2,'can you code',"can you code|can you program|can you write code|can you write python|can you write javascript|do you know how to code",["Yes, in **Thinking** mode. I write the code, run Python and JavaScript to test it, and fix what breaks. Short functions and scripts go best. I still get some wrong, so check anything important."]);
-K(2,'can you draw',"can you draw|can you draw me a picture|can you make art|can you paint|can you make images|can you generate images|can you make a picture",["Yes, simple ones. Tap **Vision** and describe it, or just say \"draw a cat on a chair\". They're vector drawings made of shapes, not photos."]);
+K(2,'can you draw',"can you draw|can you draw me a picture|can you make art|can you paint|can you make images|can you generate images|can you make a picture",["Yes, simple ones. Tap **Vision** and describe it, or just say \"draw a cat on a chair\". They're vector drawings made of shapes, not photos. Vision is in **beta**, so it makes many mistakes and doesn't understand many things."]);
 K(2,'can you fly',"can you fly|can you go outside|can you drive|can you travel",["No — I'm just software, so no flying or driving. I live in your browser tab."]);
 K(2,'can you translate',"can you translate|can you translate to spanish|can you translate to french|can you speak spanish|can you speak french|do you speak spanish|do you speak other languages|can you speak other languages",["Yes, into about 35 languages. Try \"how do I say good luck in Korean\" or \"translate to Spanish: where is the station\". Thinking mode handles longer text, though it can make mistakes."]);
 K(3,'youtube',"what is youtube|youtube|tell me about youtube|who owns youtube|who made youtube",["**YouTube** is a video-sharing site founded in **2005** and bought by Google in 2006. Anyone can upload videos; it's the second most visited website in the world."]);
@@ -464,7 +467,7 @@ K(2,'lets chat',"lets chat|lets talk|let us chat|want to chat|wanna chat|can we 
 K(2,'what else',"what else can you do|what other things can you do|what are you good at|what are you best at|what are your skills|what are your abilities|what are your strengths|what can you teach me",["I can chat, answer science/history/geography questions, solve math, convert units, write short pieces, play games and quizzes, remember things about you, and look things up on Wikipedia. Try 'quiz me'!"]);
 K(2,'how smart',"how smart are you|are you smart|are you intelligent|how intelligent are you|what is your iq|are you a genius|are you good at math",["I'm a small early model: good at the topics I was taught and at math, but I make mistakes and don't know everything. I'm learning!"]);
 K(2,'vs chatgpt',"are you better than chatgpt|are you better than siri|are you better than alexa|are you smarter than chatgpt|are you the best ai|are you better than claude|are you as good as chatgpt",["Honestly, no — those are huge models. I'm Cerium 2, small and early, but I'm fast, private (I run in your browser), and improving."]);
-K(2,'vision',"what is vision|tell me about vision|what is argon labs vision|what is vision ai|argon labs vision|what is the vision model|what is the image model",["**Vision** is my drawing mode. It makes simple vector drawings out of shapes, like \"a red house next to a tree\". You can change one afterwards by saying \"make it blue\" or \"add a dog\". It doesn't make photos."]);
+K(2,'vision',"what is vision|tell me about vision|what is argon labs vision|what is vision ai|argon labs vision|what is the vision model|what is the image model",["**Vision** is my drawing mode. It's in **beta**, so it makes many mistakes and doesn't understand many things. It makes simple vector drawings out of shapes, like \"a red house next to a tree\". You can change one afterwards by saying \"make it blue\" or \"add a dog\". It doesn't make photos."]);
 K(2,'argon labs real',"is argon labs real|is argon labs a real company|is argon labs a company|is argon labs legit|how can i contact argon labs|how do i contact argon labs|how do i contact y8r1|where can i find y8r1|how can i contact y8r1",["Argon Labs is an AI organization founded by developer **Y8R1** with Claude. You can contact Y8R1 on TikTok: https://www.tiktok.com/@y8r1.am"]);
 K(2,'wikipedia ability',"are you able to connect to wikipedia|can you connect to wikipedia|can you use wikipedia|do you use wikipedia|do you have wikipedia|can you search wikipedia|are you connected to wikipedia|how do you use wikipedia|can you look things up|can you search the internet|can you use the internet|can you access the internet|can you connect to the internet|can you connect to the web|do you have internet|are you connected to the internet|can you google|can you browse the web|can you go online|are you online",["Yes — when I don't know something, I can look it up. I use **Wikipedia**, live weather, a dictionary and other reference sources (say 'what sources do you use' for the list), and I can **search the web** and **read a page if you paste its link**. Some sites block me, and I can't log in anywhere, click things or fill in forms. You can switch lookups off in Settings."]);
 K(3,'wikipedia',"what is wikipedia|wikipedia|tell me about wikipedia|who made wikipedia|who owns wikipedia|who founded wikipedia","**Wikipedia** is a free online encyclopedia written by volunteers, founded in **2001** by Jimmy Wales and Larry Sanger and run by the nonprofit Wikimedia Foundation.");
@@ -4572,8 +4575,8 @@ function limits(n) {
   const v = m[1];
   if (/^hack/.test(v)) return null;
   if (/^(?:see|hear|watch|listen)/.test(v)) return { t: "No. I can only read text.", st: 2, keep: true, sure: true };
-  if (/^(?:draw|paint)|image|picture/.test(v) && !/photo|video|song|music/.test(v)) return { t: "Yes, simple ones. Tap **Vision** and describe it, or just say \"draw a cat on a chair\". They're flat drawings made of shapes, not photos.", st: 2, keep: true, sure: true };
-  if (/photo|video|song|music/.test(v)) return { t: "I can't make photos, video or audio. I can make simple drawings in **Vision** mode.", st: 2, keep: true, sure: true };
+  if (/^(?:draw|paint)|image|picture/.test(v) && !/photo|video|song|music/.test(v)) return { t: "Yes, simple ones. Tap **Vision** and describe it, or just say \"draw a cat on a chair\". They're flat drawings made of shapes, not photos. Vision is in **beta**, so it makes many mistakes.", st: 2, keep: true, sure: true };
+  if (/photo|video|song|music/.test(v)) return { t: "I can't make photos, video or audio. I can make simple drawings in **Vision** mode, which is in beta and makes many mistakes.", st: 2, keep: true, sure: true };
   if (/^(?:call|phone|text|message|email|send)/.test(v) && /\b(?:draft|write)\b/.test(n)) return null;
   return { t: "I can't do that. I can only chat, look things up and run code." + (/^(?:text|email|message|send)/.test(v) ? " I can write the message for you to send." : ''), st: 2, keep: true, sure: true };
 }
@@ -7164,7 +7167,7 @@ function showHero(){
 }
 /* ---- chat ---- */
 const LV={SIMPLE:'Simple',STANDARD:'Standard',COMPLEX:'Complex'};
-const tagText=(mode,ms,level)=>mode==='v'?'Vision':mode==='t'?'Thinking'+(LV[level]?' · '+LV[level]:'')+(ms?' · '+Math.max(1,Math.round(ms/1000))+' s':''):'Quick';
+const tagText=(mode,ms,level)=>mode==='v'?'Vision beta · may be wrong':mode==='t'?'Thinking'+(LV[level]?' · '+LV[level]:'')+(ms?' · '+Math.max(1,Math.round(ms/1000))+' s':''):'Quick';
 function finish(b,out,o){
   o=o||{};b.innerHTML=fmt(out);
   const meta=document.createElement('div');meta.className='meta';const tag=document.createElement('span');tag.className='tag';tag.textContent=tagText(o.mode,o.ms,o.level);meta.appendChild(tag);b.parentNode.appendChild(meta);
@@ -7307,7 +7310,7 @@ const mst=t=>{$('mst').textContent=t||''};
 function setBusy(v){busy=v;const st=v&&thinking;send.disabled=v&&!st;send.textContent=st?'■':'↑';send.classList.toggle('stop',st);send.setAttribute('aria-label',st?'Stop':'Send')}
 let force=false;try{force=localStorage.getItem('nova.force')==='1'}catch(e){}
 function showForce(){$('force').hidden=mode!=='t';$('force').setAttribute('aria-checked',force)}
-function setMode(m){mode=m;showForce();$('mQ').setAttribute('aria-pressed',m==='q');$('mT').setAttribute('aria-pressed',m==='t');$('mV').setAttribute('aria-pressed',m==='v');inp.placeholder=m==='v'?'Describe a simple drawing':'Message Cerium 2';[...$('starts').children].forEach((x,i)=>{x.textContent=STARTS[m==='v'?'v':'q'][i]});try{localStorage.setItem('nova.mode',m)}catch(e){}}
+function setMode(m){mode=m;showForce();$('mQ').setAttribute('aria-pressed',m==='q');$('mT').setAttribute('aria-pressed',m==='t');$('mV').setAttribute('aria-pressed',m==='v');$('vnote').hidden=m!=='v';inp.placeholder=m==='v'?'Describe a simple drawing':'Message Cerium 2';[...$('starts').children].forEach((x,i)=>{x.textContent=STARTS[m==='v'?'v':'q'][i]});try{localStorage.setItem('nova.mode',m)}catch(e){}}
 async function wantThinking(){
   if(THINK.state==='ready'){setMode('t');return true}
   if(THINK.state==='loading'){setMode('t');return true}

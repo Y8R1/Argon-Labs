@@ -2,7 +2,7 @@
 
 Argon Labs (formerly Xyron) is an AI organization founded by developer **Y8R1** with Claude, focused on next-gen artificial intelligence.
 
-- **Cerium 2** is our chatbot, formerly called NOVA 1.2. It runs in your browser and has three modes: **Quick** (instant answers, math, games, web search across 30 online sources), **Thinking** (step-by-step reasoning, writing and code) and **Vision** (simple vector drawings).
+- **Cerium 2** is our chatbot, formerly called NOVA 1.2. It runs in your browser and has three modes: **Quick** (instant answers, math, games, web search across 30 online sources), **Thinking** (step-by-step reasoning, writing and code) and **Vision** (simple vector drawings, in beta: it makes many mistakes and doesn't understand many things).
 
 Website: https://y8r1.github.io/Argon-Labs/ · Chat with Cerium 2: https://y8r1.github.io/Argon-Labs/cerium/ · Information: https://y8r1.github.io/Argon-Labs/info/
 
